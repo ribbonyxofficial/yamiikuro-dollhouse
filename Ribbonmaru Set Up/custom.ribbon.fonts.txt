@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+
+<style> 
+
+@font-face {
+  font-family: "Adorable Doll";
+  src: url("https://cdn.jsdelivr.net/gh/ribbonyxofficial/kawaii-special-fonts@main/kawaii-asterism-fonts-io/adorabledoll.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cherry Bomb";
+  src: url("https://cdn.jsdelivr.net/gh/ribbonyxofficial/kawaii-special-fonts@main/kawaii-asterism-fonts-io/cherrybomb.ttf") format("truetype");
+  font-display: swap;
+}
+
+.adorableDoll {
+  font-family: "Adorable Doll";
+}
+
+.cherryBomb {
+  font-family: "Cherry Bomb";
+  }
+  
+.cherryBombOne {
+  font-family: "Cherry Bomb One";
+  }
+
+</style>
+</head>
+<body>
+
+<h1 class="adorableDoll">Adorable Doll</h1>
+
+<div class="adorableDoll">I CANT BELIEVE IT WORKED!!</div>
+
+<h1 class="cherryBomb">Cherry Bomb</h1>
+
+<div class="cherryBomb">it Works!</div>
+<div class="cherryBombOne">WHY AM I SO DIFFERENT FROM YOU</div>
+
+</body>
+</html>

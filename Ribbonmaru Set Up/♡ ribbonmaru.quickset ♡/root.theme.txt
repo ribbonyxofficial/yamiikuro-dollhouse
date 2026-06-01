@@ -1,0 +1,61 @@
+:root {
+  --bg-dark: #140016;
+  --bg-light: #ffe4ec;
+
+  --panel-dark: #1d0022;
+  --panel-light: #fff0f6;
+  --panel-glass: rgba(29, 0, 34, 0.65);
+
+  --accent-dark: #c77aa8;
+  --accent-light: #e6a8c8;
+  --accent-heart: #ffd1e6;
+  --accent-melody: #fce6f5;
+
+  --text-dark: #f6cfe3;
+  --text-light: #5a2a3c;
+  --text-muted: rgba(246, 207, 227, 0.65);
+
+  --glow: rgba(199,122,168,0.3);
+  --glow-strong: rgba(230,168,200,0.45);
+
+  --border-soft: rgba(230,168,200,0.25);
+  --border-strong: rgba(199,122,168,0.4);
+
+  --hover-light: rgba(255, 228, 236, 0.08);
+  --active-dark: rgba(199, 122, 168, 0.2);
+
+  --shadow-soft: 0 0 15px rgba(199,122,168,0.15);
+  --shadow-glow: 0 0 25px rgba(199,122,168,0.35);
+
+  --transition-fast: 0.15s ease;
+  --transition: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  --container-sm: 480px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+
+  --font-display: "To Japan";
+  --font-main: "Qilka";
+  --font-ui: "Qilka";
+  --font-kawaii: "Cherry Bomb One";
+  --font-normal-kawaii: "Sniglet";
+  --font-small-kawaii: "Hi Melody";
+  --font-normal: "Fredoka";
+  --font-neutral: "Poppins";
+  --font-noto: "Noto Sans JP";
+  --font-paragraph: "Comfortaa";
+}

@@ -1,0 +1,21 @@
+.card::before,
+.card::after {
+  content: "♡";
+  position: absolute;
+  font-size: 16px;
+  color: var(--accent-heart);
+
+  text-shadow:
+    0 0 6px var(--glow-pink),
+    0 0 10px var(--glow-lilac);
+}
+
+.card::before {
+  top: 6px;
+  left: 8px;
+}
+
+.card::after {
+  bottom: 6px;
+  right: 8px;
+}

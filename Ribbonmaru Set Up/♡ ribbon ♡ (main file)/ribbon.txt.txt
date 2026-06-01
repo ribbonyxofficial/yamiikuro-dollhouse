@@ -1,0 +1,466 @@
+Jirai Kei Interface - Version 8.79 PixelPLus
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jirai Kei UI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   ROOT / VARIABLES
+========================= */
+:root {
+  --bg-dark: #140016;
+  --bg-light: #ffe4ec;
+  --panel-dark: #1d0022;
+  --panel-light: #fff0f6;
+  --accent-dark: #c77aa8;
+  --accent-light: #e6a8c8;
+  --text-dark: #f6cfe3;
+  --text-light: #5a2a3c;
+  --glow: rgba(199,122,168,0.3);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  font-family: 'Cherry Bomb One', cursive !important;
+  color: var(--text-dark);
+  text-shadow: 0 0 4px var(--glow);
+  transition: 0.3s;
+}
+
+/* BODY */
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================
+   WINDOW
+========================= */
+.window {
+  width: 1100px;
+  height: 650px;
+  background: var(--panel-dark);
+  border-radius: 30px;
+  border: 4px solid var(--accent-dark);
+  box-shadow: 0 30px 70px var(--glow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* HEADER */
+.header {
+  height: 65px;
+  background: linear-gradient(135deg, #1d0022, #2a0035, #3a0048);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.header span::after {
+  content: " ♡ ♡ ♡";
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-dark);
+}
+.os::after {
+  content: " ♡";
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-dark);
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: linear-gradient(to bottom, #1d0022, #2a0035);
+  padding: 15px;
+  border-right: 3px solid var(--accent-dark);
+  overflow: auto;
+}
+.sidebar input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 15px;
+  border: 2px solid var(--accent-dark);
+  background: var(--panel-dark);
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+.folder, .file {
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text-dark);
+  border: 2px solid var(--accent-dark);
+  position: relative;
+}
+.folder::before, .file::before {
+  content: "♡";
+  position: absolute;
+  left: 5px;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-dark);
+}
+
+/* MAIN PANEL */
+.main {
+  padding: 15px;
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  gap: 12px;
+}
+
+/* BUTTONS */
+.buttons { display:flex; gap:10px; }
+.sys-btn {
+  flex:1;
+  height:55px;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  background: linear-gradient(135deg,#2a0035,#3a0048);
+  box-shadow: inset -4px -4px 10px rgba(255,255,255,0.1), inset 4px 4px 10px rgba(0,0,0,0.2), 0 10px 25px var(--glow);
+  color: var(--text-dark);
+  font-size: 14px;
+  position: relative;
+}
+.sys-btn::after {
+  content:"♡";
+  position: absolute;
+  right: 8px;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-dark);
+}
+
+/* TABS */
+.tabs { display:flex; gap:8px; }
+.tab {
+  padding:8px 16px;
+  border-radius:20px;
+  background: var(--panel-dark);
+  border:2px solid var(--accent-dark);
+  cursor:pointer;
+  color: var(--text-dark);
+  position: relative;
+}
+.tab::after {
+  content:"♡";
+  position:absolute;
+  right:8px;
+  color: transparent;
+  -webkit-text-stroke:1px var(--accent-dark);
+}
+.tab.active {
+  background: var(--accent-dark);
+  color: var(--panel-dark);
+}
+
+/* TAB CONTENT */
+.tab-content {
+  background: var(--panel-dark);
+  border:2px solid var(--accent-dark);
+  border-radius:15px;
+  padding:10px;
+  min-height:80px;
+}
+
+/* CONTROLS */
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.range-box, .select-box, .toggle-box {
+  background: var(--panel-dark);
+  padding:10px;
+  border-radius:12px;
+  border:2px solid var(--accent-dark);
+  color: var(--text-dark);
+}
+input[type=range] {
+  width:100%;
+  -webkit-appearance:none;
+  height:12px;
+  border-radius:10px;
+  background: linear-gradient(to right, var(--accent-dark), #3a0048);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:20px;height:20px;
+  background: var(--text-dark);
+  border-radius:50%;
+  border:3px solid var(--accent-dark);
+}
+select {
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  background: linear-gradient(to right, #2a0035, #3a0048);
+  color: var(--text-dark);
+}
+
+/* TOGGLE */
+.toggle {
+  width:50px;height:26px;
+  background: var(--accent-dark);
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+}
+.toggle::before {
+  content:"";
+  position:absolute;
+  top:3px;left:3px;
+  width:20px;height:20px;
+  background: var(--text-dark);
+  border-radius:50%;
+  transition:.3s;
+}
+.toggle.active { background:#3a0048; }
+.toggle.active::before { left:27px; }
+
+/* ACCORDION */
+.accordion-item {
+  border:2px solid var(--accent-dark);
+  border-radius:12px;
+  margin-bottom:6px;
+  overflow:hidden;
+}
+.acc-header {
+  background: var(--panel-dark);
+  padding:8px;
+  cursor:pointer;
+  color: var(--text-dark);
+  position: relative;
+}
+.acc-header::after {
+  content:"♡";
+  position: absolute;
+  right:8px;
+  color: transparent;
+  -webkit-text-stroke:1px var(--accent-dark);
+}
+.acc-body {
+  display:none;
+  padding:8px;
+  background: var(--panel-dark);
+  color: var(--text-dark);
+}
+
+/* FOOTER */
+.footer {
+  height:45px;
+  background: linear-gradient(to right, #2a0035, #3a0048);
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  color: var(--text-dark);
+}
+
+/* MODAL */
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.modal-box {
+  width:350px;
+  background: var(--panel-dark);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  border:3px solid var(--accent-dark);
+  color: var(--text-dark);
+}
+
+/* SIDEPANEL */
+.sidepanel {
+  position:fixed;
+  right:-300px;
+  top:0;
+  width:300px;
+  height:100vh;
+  background: var(--panel-dark);
+  border-left:3px solid var(--accent-dark);
+  transition:.4s;
+  padding:15px;
+  z-index:999;
+  color: var(--text-dark);
+}
+.sidepanel.open { right:0; }
+
+/* SNACKBAR */
+.snackbar {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background: var(--accent-dark);
+  color: var(--panel-dark);
+  padding:12px 25px;
+  border-radius:30px;
+  display:none;
+}
+
+/* PAGINATION */
+.pagination { display:flex; gap:6px; justify-content:center; }
+.page {
+  padding:6px 12px;
+  background: var(--panel-dark);
+  border:2px solid var(--accent-dark);
+  border-radius:10px;
+  cursor:pointer;
+  color: var(--text-dark);
+}
+</style>
+</head>
+
+<body>
+
+<div class="window">
+  <div class="header">
+    <span>♡ Jirai Kei UI ♡</span>
+    <div class="os">Version 98.0 ♡</div>
+  </div>
+
+  <div class="content">
+
+    <div class="sidebar">
+      <input placeholder="Search... ♡">
+      <div class="folder" onclick="openModal()">Ribbonmii Files</div>
+      <div class="file">ribbon.log</div>
+      <div class="folder" onclick="openModal()">Moemoe Files</div>
+      <div class="file">moe_data.js</div>
+      <div class="folder" onclick="openModal()">Sugariko Files</div>
+      <div class="file">sugariko_notes.txt</div>
+    </div>
+
+    <div class="main">
+
+      <div class="buttons">
+        <button class="sys-btn" onclick="openModal()">New Panel</button>
+        <button class="sys-btn" onclick="toggleSide()">Toggle Side ♡</button>
+        <button class="sys-btn" onclick="showSnack()">Action ♡</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="setTab(0)">Menu</div>
+        <div class="tab" onclick="setTab(1)">Options</div>
+        <div class="tab" onclick="setTab(2)">Info</div>
+      </div>
+
+      <div class="tab-content" id="tabContent">
+        ♡ Welcome to the Jirai Kei interface ♡
+      </div>
+
+      <div class="controls">
+        <div class="range-box">Quality<input type="range"></div>
+        <div class="range-box">Glitch Intensity<input type="range"></div>
+        <div class="select-box">Character<select>
+          <option>Ribbonmii</option>
+          <option>Moemoe</option>
+          <option>Sugariko</option>
+        </select></div>
+        <div class="toggle-box">Gore<div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+        <div class="toggle-box">Effects<div class="toggle" onclick="this.classList.toggle('active')"></div></div>
+      </div>
+
+      <div>
+        <div class="accordion-item">
+          <div class="acc-header" onclick="toggleAcc(this)">Character Info</div>
+          <div class="acc-body">Moemoe is kind ♡ Ribbonmii is yandere ♡ Sugariko is depressed ♡</div>
+        </div>
+        <div class="accordion-item">
+          <div class="acc-header" onclick="toggleAcc(this)">Menu Settings</div>
+          <div class="acc-body">Toggle switches control features ♡</div>
+        </div>
+      </div>
+
+      <div class="pagination">
+        <div class="page">1</div>
+        <div class="page">2</div>
+        <div class="page">3</div>
+      </div>
+
+      <div class="footer">
+        <div>♡ Jirai Kei Core</div>
+        <div>♡ System Stable</div>
+        <div>♡ Interface Loaded</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>♡ Panel Opened ♡</h3>
+    <button class="sys-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<div class="sidepanel" id="sidepanel">
+  <h3>♡ Side Panel ♡</h3>
+  <p>Toggle Settings ♡</p>
+  <p>View Characters ♡</p>
+</div>
+
+<div class="snackbar" id="snackbar">♡ Action Complete ♡</div>
+
+<script>
+function openModal(){document.getElementById("modal").style.display="flex";}
+function closeModal(){document.getElementById("modal").style.display="none";}
+function toggleSide(){document.getElementById("sidepanel").classList.toggle("open");}
+function showSnack(){const s=document.getElementById("snackbar");s.style.display="block";setTimeout(()=>s.style.display="none",2000);}
+function setTab(i){
+  const tabs=document.querySelectorAll(".tab"); tabs.forEach(t=>t.classList.remove("active"));
+  tabs[i].classList.add("active");
+  const tc=document.getElementById("tabContent");
+  if(i===0) tc.innerHTML="♡ Menu Panel Loaded ♡";
+  if(i===1) tc.innerHTML="♡ Options Panel Loaded ♡";
+  if(i===2) tc.innerHTML="♡ Info Panel Loaded ♡";
+}
+function toggleAcc(el){const body=el.nextElementSibling;body.style.display=body.style.display==="block"?"none":"block";}
+
+/* THEME TOGGLE ON DOUBLE CLICK */
+document.body.addEventListener("dblclick",()=>{
+  document.body.classList.toggle("light");
+  if(document.body.classList.contains("light")){
+    document.body.style.background="var(--bg-light)";
+    document.body.style.color="var(--text-light)";
+  } else {
+    document.body.style.background="var(--bg-dark)";
+    document.body.style.color="var(--text-dark)";
+  }
+});
+</script>
+
+</body>
+</html>

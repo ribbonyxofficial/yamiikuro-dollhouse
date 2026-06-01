@@ -1,0 +1,20 @@
+♡ Ribbonmii UI OS Version.8.760 ♡
+#ribbomarusoftware
+ 
+software file="ribbonmaru ui" type="pixelplus"
+[bg color: --blackish violet--]
+[ui color: --soft pink--]
+[windows color: --grayish white pink]
+
+♡ extract files --> ribbonmaru[yamikawaii, jiraikei, interface, warnings, panels, settings, entites]=extract to: "ribbonmaru.exe"
+♡ import folders --> export[ribbonyx, ribbonmarufile, ribbonmarufolder, downloads, characters.pg, ribbon.mainfile]
+♡ export files --> button[export=supported filetype ->PNG, JPEG, TXT]
+♡ upload files --> file[downloads, desktop, pictures, videos, documents]
+
+import[="heart"]
+insert --> "♡" "‪‪♥︎"
+upload::outlineheart[url:https://emojicombos.com/heart]
+content:before -- ♡
+content:after -- ♥︎
+
+♡ End ♡ 

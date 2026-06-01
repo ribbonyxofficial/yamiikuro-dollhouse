@@ -1,0 +1,58 @@
+:root {
+  /* ================= BACKGROUNDS ================= */
+  --bg-dark: #140016;
+  --bg-light: #ffe4ec;
+
+  --bg-dark-rgb: 20, 0, 22;
+  --bg-light-rgb: 255, 228, 236;
+
+  --bg-dark-rgba: rgba(var(--bg-dark-rgb), 1);
+  --bg-light-rgba: rgba(var(--bg-light-rgb), 1);
+
+  /* ================= PANELS ================= */
+  --panel-dark: #1d0022;
+  --panel-light: #fff0f6;
+
+  --panel-dark-rgb: 29, 0, 34;
+  --panel-light-rgb: 255, 240, 246;
+
+  --panel-glass: rgba(var(--panel-dark-rgb), 0.65);
+
+  /* ================= ACCENTS ================= */
+  --accent-dark: #c77aa8;
+  --accent-light: #e6a8c8;
+
+  --accent-dark-rgb: 199, 122, 168;
+  --accent-light-rgb: 230, 168, 200;
+
+  --accent-dark-rgba: rgba(var(--accent-dark-rgb), 1);
+  --accent-light-rgba: rgba(var(--accent-light-rgb), 1);
+
+  /* ================= SPECIAL ACCENTS ================= */
+  --accent-heart: #ffd1e6;
+  --accent-melody: #fce6f5;
+
+  --accent-heart-rgb: 255, 209, 230;
+  --accent-melody-rgb: 252, 230, 245;
+
+  /* ================= TEXT ================= */
+  --text-dark: #f6cfe3;
+  --text-light: #5a2a3c;
+
+  --text-dark-rgb: 246, 207, 227;
+  --text-light-rgb: 90, 42, 60;
+
+  --text-muted: rgba(var(--text-dark-rgb), 0.65);
+
+  /* ================= EFFECTS ================= */
+  --glow: rgba(var(--accent-dark-rgb), 0.3);
+  --glow-strong: rgba(var(--accent-light-rgb), 0.45);
+
+  /* ================= BORDERS ================= */
+  --border-soft: rgba(var(--accent-light-rgb), 0.25);
+  --border-strong: rgba(var(--accent-dark-rgb), 0.4);
+
+  /* ================= UI STATES ================= */
+  --hover-light: rgba(var(--bg-light-rgb), 0.08);
+  --active-dark: rgba(var(--accent-dark-rgb), 0.2);
+}

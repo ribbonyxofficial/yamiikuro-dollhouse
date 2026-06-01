@@ -1,0 +1,6 @@
+lasso fill
+lasso tool
+brush
+eraser
+bucket
+opaque watercolor

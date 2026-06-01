@@ -1,0 +1,17 @@
+:root {
+--bg-main: #51536E;        /* deep slate base */
+--bg-secondary: #76728F;   /* softer layer */
+--bg-soft: #B29DB0;        /* dusty lilac */
+--accent-pink: #D8B7C7;    /* soft pink */
+
+--text-main: #E6D1DC;      /* readable soft pink */
+--text-dark: #3F3A4F;      /* muted dark */
+
+--glow-pink: rgba(216,183,199,0.7);
+--glow-lilac: rgba(178,157,176,0.6);
+
+
+--accent-heart: #CFA3B8;      /* for heart outlines */
+--border-soft: #9A86A0;       /* subtle borders */
+--shadow-deep: rgba(40,38,60,0.6); /* depth without black */
+}

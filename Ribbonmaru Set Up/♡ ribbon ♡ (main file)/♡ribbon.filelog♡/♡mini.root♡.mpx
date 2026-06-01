@@ -1,0 +1,18 @@
+:root {
+  --ribbon-main: #ffbbdc;
+  --ribbon-soft: #ffd1e9;
+  --ribbon-display: #7f7ea6;
+  --ribbon-goth: #525170;
+  --ribbon-sakura: #ffd2dd;
+
+  --ribbon-dust: #E99CD2;
+  --ribbon-accent: #FAAFE4;
+  --ribbon-lavender: #C18DCC;
+  --ribbon-gothic-secondary: #160A20;
+  --ribbon-blackletter: #301E46;
+  
+  --ribbon-lilac: #f1b2fa;
+  --ribbon-light: #e3e6e8;
+  --ribbon-ui: #3a2145;
+
+  }

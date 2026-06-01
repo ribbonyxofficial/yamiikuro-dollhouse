@@ -1,0 +1,154 @@
+/* ribbon.log.scss */
+
+/* =========================
+   FONT (Google Font)
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap');
+
+@import url('https://fonts.cdnfonts.com/css/qilka');
+
+                
+
+$font-main: 'Cherry Bomb One', 'Qilka';
+
+/* =========================
+   ROOT (CSS variables)
+========================= */
+:root {
+  --bg-main: #51536E;
+  --bg-secondary: #76728F;
+  --bg-soft: #B29DB0;
+  --accent-pink: #D8B7C7;
+
+  --text-main: #E6D1DC;
+  --text-dark: #3F3A4F;
+
+  --glow-pink: rgba(216,183,199,0.7);
+  --glow-lilac: rgba(178,157,176,0.6);
+
+  --accent-heart: #CFA3B8;
+  --border-soft: #9A86A0;
+  --shadow-deep: rgba(40,38,60,0.6);
+}
+
+/* =========================
+   MIXINS (reusable)
+========================= */
+@mixin panel($bg, $radius: 12px) {
+  background: $bg;
+  border: 1px solid var(--border-soft);
+  border-radius: $radius;
+  box-shadow: 0 10px 20px var(--shadow-deep);
+}
+
+@mixin label($text) {
+  &::before {
+    content: $text;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    padding: 0 6px;
+    font-size: 12px;
+    color: var(--text-dark);
+    background: var(--bg-main);
+    border-radius: 8px;
+  }
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: $font-main;
+}
+
+/* =========================
+   FILE / WINDOW ACCESSORY
+========================= */
+.file {
+  position: relative;
+  padding: 14px 12px 12px;
+  margin-bottom: 12px;
+
+  @include panel(var(--bg-soft), 12px);
+  @include label("ribbon.log");
+
+  &--secondary {
+    @include panel(var(--bg-secondary), 12px);
+    @include label("archive.log");
+  }
+}
+
+/* =========================
+   HEART OUTLINE ACCESSORY
+========================= */
+.heart {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    border: 2px solid var(--accent-heart);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    top: 0;
+  }
+
+  &::before {
+    left: 0;
+    transform: rotate(-45deg);
+    transform-origin: bottom right;
+  }
+
+  &::after {
+    right: 0;
+    transform: rotate(45deg);
+    transform-origin: bottom left;
+  }
+}
+
+/* =========================
+   DECORATIVE ROW (icons + spacing)
+========================= */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================
+   GLOW ACCESSORY
+========================= */
+.glow {
+  text-shadow: 0 0 8px var(--glow-pink);
+}
+
+/* =========================
+   BORDER ACCENT (soft outline)
+========================= */
+.border-soft {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+/* =========================
+   OPTIONAL: subtle UI flicker
+========================= */
+@keyframes ui-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .9; }
+}
+
+.flicker {
+  animation: ui-flicker 1.5s infinite;
+}

@@ -1,0 +1,39 @@
+<body style="background:#51536E; color:#E6D1DC; font-family:'cherrybombone'; padding:20px;">
+
+<div id="log"></div>
+
+<script>
+const log = document.getElementById("log");
+
+const events = [
+  "[SYSTEM] initialized",
+  "[ENTITY] Ribbonmii: active",
+  "[WARNING] emotional instability detected",
+  "[ERROR] Ribbonmii: missing",
+  "Mico: ...Ribbonmii?",
+  "No response.",
+  "MoeMoe: Does everyone... still love me?",
+  "[SYSTEM] stability dropping...",
+  "[SIGNAL] unknown source detected",
+  "You're perfect, Mico.",
+  "[SYSTEM] shutdown"
+];
+
+let i = 0;
+
+function nextEvent() {
+  if (i >= events.length) return;
+
+  const line = document.createElement("div");
+  line.textContent = events[i];
+  log.appendChild(line);
+
+  i++;
+  setTimeout(nextEvent, 1000);
+}
+
+nextEvent();
+</script>
+
+</body>
+</html>

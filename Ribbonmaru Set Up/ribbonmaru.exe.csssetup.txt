@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<link href="https://db.onlinewebfonts.com/c/cdd19162c6c639a63f45c1075285c32c?family=F07NikumaruFont" rel="stylesheet">
+
+<style>
+:root {
+  /* =========================
+     BACKGROUND LAYER
+  ========================== */
+  --bg-dark: #140016;
+  --bg-light: #ffe4ec;
+
+  /* =========================
+     PANEL / SURFACE LAYER
+  ========================== */
+  --panel-dark: #1d0022;
+  --panel-light: #fff0f6;
+  --panel-glass: rgba(29, 0, 34, 0.65);
+
+  /* =========================
+     ACCENT LAYER
+  ========================== */
+  --accent-dark: #c77aa8;
+  --accent-light: #e6a8c8;
+  --accent-heart: #ffd1e6;
+  --accent-melody: #fce6f5;
+
+  /* =========================
+     TEXT LAYER
+  ========================== */
+  --text-dark: #f6cfe3;
+  --text-light: #5a2a3c;
+  --text-muted: #e6a8c8;
+
+  /* =========================
+     BORDER LAYER
+  ========================== */
+  --border-base: #ffd1e6;
+  --border-hover: #ff69b4;
+  --border-soft: #fce6f5;
+  --border-strong: #e6a8c8;
+
+  /* =========================
+     OUTLINE LAYER
+  ========================== */
+  --outline-focus: #ff69b4;
+  --outline-soft: #ffd1e6;
+  --outline-glow: #e6a8c8;
+
+  /* =========================
+     EFFECTS / GLOW LAYER
+  ========================== */
+  --glow: rgba(199, 122, 168, 0.3);
+  --glow-strong: rgba(230, 168, 200, 0.45);
+  --effect-glow: rgba(255, 182, 193, 0.5);
+
+  /* =========================
+     SHADOW LAYER
+  ========================== */
+  --shadow-base: rgba(255, 182, 193, 0.25);
+  --shadow-hover: rgba(255, 105, 180, 0.35);
+  --shadow-soft: 0 0 15px rgba(230, 168, 200, 0.25);
+  --shadow-glow: 0 0 25px rgba(255, 105, 180, 0.35);
+  
+  /* =========================
+     STATE LAYER
+  ========================== */
+  --hover-light: #ffe4ec;
+  --active-dark: #fce6f5;
+
+  /* =========================
+     TEXT SHADOW SYSTEM
+  ========================== */
+  --text-shadow-soft: 0 2px 6px rgba(255, 182, 193, 0.35);
+  --text-shadow-glow: 0 0 10px rgba(255, 105, 180, 0.45);
+  --text-shadow-strong-glow: 0 0 18px rgba(230, 168, 200, 0.55);
+  --text-shadow-deep: 2px 3px 10px rgba(199, 122, 168, 0.5);
+
+  --text-shadow-kawaii: 
+    0 0 6px rgba(255, 182, 193, 0.4),
+    0 0 12px rgba(255, 105, 180, 0.35),
+    0 2px 8px rgba(230, 168, 200, 0.3);
+
+  /* =========================
+     TEXT SELECTION SYSTEM
+  ========================== */
+  --selection-bg: rgba(230, 168, 200, 0.45);
+  --selection-text: #f6cfe3;
+  --selection-glow: 0 0 8px rgba(255, 182, 193, 0.4);
+
+  /* =========================
+     SCROLLBAR SYSTEM
+  ========================== */
+  --scrollbar-width: 18px;
+  --scrollbar-track: #ffe4ec;
+  --scrollbar-thumb: #e6a8c8;
+  --scrollbar-thumb-hover: #c77aa8;
+
+  --scrollbar-track-glow: inset 0 0 10px rgba(230, 168, 200, 0.25);
+  --scrollbar-thumb-glow: 0 0 12px rgba(199, 122, 168, 0.35);
+
+  /* =========================
+     SVG FILTER SYSTEM
+  ========================== */
+  --filter-soft-blur: url(#rm-soft-blur);
+  --filter-glow-blur: url(#rm-glow-blur);
+
+  /* =========================
+     SHAPE SYSTEM
+  ========================== */
+  --shape-squircle: url(#rm-shape-squircle);
+  --shape-circle: url(#rm-shape-circle);
+
+  /* =========================
+     MOTION
+  ========================== */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-smooth: 0.4s ease;
+  --transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: var(--bg-dark);
+  color: var(--accent-dark);
+  font-family: "F07NikumaruFont";
+}
+
+h1 {
+  font-size: 42px;
+  text-shadow: var(--text-shadow-kawaii);
+  color: var(--accent-heart);
+}
+
+h2 {
+  text-shadow: var(--text-shadow-glow);
+  color: var(--accent-light);
+}
+
+p {
+  max-width: 500px;
+  line-height: 1.6;
+
+  color: var(--text-dark);
+  text-shadow: var(--text-shadow-soft);
+}
+
+.card {
+  width: 320px;
+  padding: 20px;
+  border-radius: 28px;
+
+  background: var(--panel-glass);
+  border: 2px solid var(--border-soft);
+
+  box-shadow: var(--shadow-soft);
+  filter: var(--filter-soft-blur);
+
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  filter: var(--filter-glow-blur);
+}
+
+button {
+  font-family: "F07NikumaruFont";
+  padding: 12px 18px;
+  border-radius: 999px;
+
+  background: var(--accent-light);
+  color: var(--text-light);
+
+  border: 2px solid var(--border-base);
+
+  box-shadow: var(--shadow-soft);
+
+  transition: var(--transition-bounce);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--interaction-hover);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-glow);
+}
+
+button:active {
+  transform: scale(0.95);
+  background: var(--shadow-glow);
+}
+
+input {
+  font-family: "F07NikumaruFont";
+  padding: 12px 14px;
+  border-radius: 16px;
+
+  background: var(--panel-light);
+  border: 2px solid var(--border-soft);
+  margin-bottom: 18px;
+
+  color: var(--text-light);
+  outline: none;
+
+  box-shadow: var(--shadow-base);
+
+  transition: var(--transition-fast);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--outline-focus);
+  box-shadow: var(--shadow-glow);
+}
+
+.shape-box {
+  width: 140px;
+  height: 140px;
+
+  background: var(--accent-light);
+  box-shadow: var(--shadow-glow);
+
+  clip-path: url(#rm-shape-squircle);
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+
+  background: var(--accent-heart);
+  box-shadow: var(--shadow-soft);
+
+  clip-path: url(#rm-shape-circle);
+}
+
+.scroll-box {
+  width: 320px;
+  height: 160px;
+
+  overflow: auto;
+
+  padding: 12px;
+  background: var(--panel-dark);
+  border-radius: 20px;
+
+  box-shadow: var(--shadow-soft);
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  box-shadow: var(--scrollbar-track-glow);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+textarea {
+  width: 300px;
+  height: 120px;
+
+  padding: 12px;
+  border-radius: 18px;
+
+  background: var(--panel-light);
+  border: 2px solid var(--border-soft);
+  margin-bottom: 18px;
+
+  color: var(--text-light);
+
+  box-shadow: var(--shadow-base);
+  transition: var(--transition-smooth);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--outline-focus);
+  box-shadow: var(--shadow-glow);
+}
+
+</style>
+</head>
+
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+
+  <!-- =========================
+       🎀 SQUIRCLE
+  ========================== -->
+  <clipPath id="rm-shape-squircle" clipPathUnits="objectBoundingBox">
+    <path d="M0.5,0.05
+             C0.85,0.05 0.95,0.15 0.95,0.5
+             C0.95,0.85 0.85,0.95 0.5,0.95
+             C0.15,0.95 0.05,0.85 0.05,0.5
+             C0.05,0.15 0.15,0.05 0.5,0.05 Z"/>
+  </clipPath>
+
+  <!-- =========================
+       🖤 CIRCLE
+  ========================== -->
+  <clipPath id="rm-shape-circle" clipPathUnits="objectBoundingBox">
+    <circle cx="0.5" cy="0.5" r="0.5"/>
+  </clipPath>
+
+  <!-- =========================
+       🍥 TRIARCLE
+  ========================== -->
+  <clipPath id="rm-shape-triarcle" clipPathUnits="objectBoundingBox">
+    <path d="M0.5 0.05
+             C0.75 0.05, 0.95 0.3, 0.9 0.5
+             C0.85 0.75, 0.65 0.95, 0.5 0.95
+             C0.35 0.95, 0.15 0.75, 0.1 0.5
+             C0.05 0.3, 0.25 0.05, 0.5 0.05 Z"/>
+  </clipPath>
+
+</svg>
+
+<h1>Ribbonmaru UI</h1>
+
+<div class="card">
+  <h2>Soft Panel</h2>
+  <p>This card uses panel glass, glow shadows, and blur filters.</p>
+  <button>Click Me</button>
+</div>
+
+<div class="shape-box"></div>
+
+<div class="avatar"></div>
+
+<input placeholder="type something..." />
+
+<textarea placeholder="write here..."></textarea>
+
+<div class="scroll-box">
+  Scroll content here...<br><br>
+  more content...<br><br>
+  more content...<br><br>
+  more content...
+</div>
+</body>
+</html>
